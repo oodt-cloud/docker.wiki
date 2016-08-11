@@ -8,3 +8,13 @@ The "test-workflow" is a simple application that demonstrates invoking OODT serv
 
 # Execution
 
+* Clone this repository, cd to this example directory:
+  * git clone https://github.com/oodt-cloud/docker.git
+  * cd docker/test-workflow
+* In a first Docker terminal, start all services:
+  * docker-compose up
+* In a second Docker terminal, connect to the workflow manager container and submit a workflow request:
+  * docker exec -it oodt_wmgr /bin/bash
+  * cd $OODT_HOME/cas-workflow/bin
+  * ./wmgr-client --url http://localhost:9001 --operation --sendEvent --eventName test-workflow --metaData --key Dataset abc --key Project 123
+  * Follow the workflow execution on stdout in the first Docker window
