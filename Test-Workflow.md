@@ -18,9 +18,8 @@ The "test-workflow" is a simple application that demonstrates invoking OODT serv
   * cd $OODT_HOME/cas-workflow/bin
   * ./wmgr-client --url http://localhost:9001 --operation --sendEvent --eventName test-workflow --metaData --key Dataset abc --key Project 123
 * Follow the workflow execution on stdout in the first Docker window
-* Verify that the output file has been published by using a browser to access the Solr URL (replace DOCKER_MACHINE_IP with the result of running the command `docker-machine ip`:
+* Verify that the output file has been published by using a browser to access the Solr URL, select the 'oodt-fm' core, then execute a query (replace DOCKER_MACHINE_IP with the result of running the command `docker-machine ip`:
   * http://DOCKER_MACHINE_IP:8983/solr/
-* Select core=oodt-fm, then execute a query.
 * In the first Docker window, shut down the OODT services and remove Docker containers (the session in the second Docker terminal will be disconnected as well):
    * ctrl-C
    * docker-compose down
