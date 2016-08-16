@@ -1,6 +1,8 @@
 # Description
 
-The "test-workflow" is a simple application that demonstrates invoking OODT services running in separate Docker containers. The application consists of the following logical steps"
+The "OODT Docker Compose Example" is a simple application that demonstrates invoking OODT services running in separate Docker containers, started with docker-compose. The "oodthub/oodt-example-compose" image does not contain any OODT services per-se, rather it makes available custom configuration for test workflow and test products at the standard locations looked up by the "oodthub/oodt-filemgr" and "oodthub/oodt-wmgr" images.
+
+The application consists of the following logical steps:
 * The Workflow Manager client submits a request to the Workflow Manager server to execute the "test-workflow". 
 * The Workflow Manager executes the "test-workflow", which runs a single tasks which creates a small binary file.
 * The OODT Crawler generates metadata for the output file and sends it to the OODT File Manager.
@@ -10,7 +12,7 @@ The "test-workflow" is a simple application that demonstrates invoking OODT serv
 
 * Clone this repository, cd to this example directory:
   * git clone https://github.com/oodt-cloud/docker.git
-  * cd docker/test-workflow
+  * cd docker/examples/example-compose
 * In a first Docker terminal, start all services:
   * docker-compose up
 * In a second Docker terminal, connect to the workflow manager container and submit a workflow request:
