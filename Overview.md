@@ -17,4 +17,4 @@ The docker-compose.yml file in the top level directory is an example configurati
   * ctrl-C
   * docker-compose down
 
-
+See the "Test Workflow" page for an example that builds on this setup to execute a simple test workflow to generate and publish a file.
