@@ -21,7 +21,7 @@ The workflow main output (gene.counts) and all the intermediate and input files 
 * Follow the workflow output in the first docker terminal
 * Still in the second terminal, verify that the output file has been published to the Solr catalog, and that it is downloadable from the OODT Product Server:
   * wget 'http://oodt.filemgr.host:8983/solr/oodt-fm/select?q=*%3A*&wt=json&indent=true'
-  * wget 'http://oodt.fmprod.host:8080/fmprod/data?productID=ERR164552.1.genes.counts'
+  * wget 'http://oodt.fmprod.host:8080/fmprod/data?productID=ERR164552.1.gene.counts'
 * In the first Docker window, shut down the LabCAS services and remove the Docker containers (the session in the second Docker terminal will be disconnected as well):
   * ctrl-C
   * docker-compose down
