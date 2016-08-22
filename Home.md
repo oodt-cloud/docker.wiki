@@ -22,4 +22,4 @@ To test, start a Docker terminal then:
   * ctrl-C
   * docker-compose down
 
-See the "Test Workflow" page for an example that builds on this setup to execute a simple test workflow to generate and publish a file.
+See the "OODT Docker Compose Example" page for an example that builds on this setup to execute a simple test workflow to generate and publish a file.
