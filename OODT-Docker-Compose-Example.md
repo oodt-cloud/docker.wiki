@@ -21,7 +21,9 @@ The application consists of the following logical steps:
   * ./wmgr-client --url http://localhost:9001 --operation --sendEvent --eventName test-workflow --metaData --key Dataset abc --key Project 123
 * Follow the workflow execution on stdout in the first Docker window
 * Verify that the output file has been published by using a browser to access the Solr URL, select the 'oodt-fm' core, then execute a query (replace DOCKER_MACHINE_IP with the result of running the command `docker-machine ip`:
-  * http://DOCKER_MACHINE_IP:8983/solr/
+  * http://<DOCKER_MACHINE_IP>:8983/solr/
+* Download the file by using the following URL exposed by the OODT Product Server:
+  * http://<DOCKER_MACHINE_IP>:8080/fmprod/data?productID=<FILE_ID> where <FILE_ID> can be obtained from the previous Solr response
 * In the first Docker window, shut down the OODT services and remove Docker containers (the session in the second Docker terminal will be disconnected as well):
    * ctrl-C
    * docker-compose down
