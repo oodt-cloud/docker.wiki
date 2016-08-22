@@ -4,7 +4,7 @@ This application allows to execute the LabCAS RNA-Sequencing Workflow on a set o
 * samtools
 * htseq
 
-The workflow main output (gene.counts) and all the intermediate and input files are published to the OOFT File Manager, for later inspection and retrieval.
+The workflow main output (gene.counts) and all the intermediate and input files are published to the OODT File Manager, for later inspection and retrieval.
 
 # Execution
 * Clone this repository, cd to this example directory:
