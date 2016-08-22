@@ -17,3 +17,6 @@ The "LabCAS Test Workflow" is a demo application that illustrates how to execute
 * Still in the second terminal, verify that the output file has been published to the Solr catalog, and that it is downloadable from the OODT Product Server:
   * wget 'http://oodt.filemgr.host:8983/solr/oodt-fm/select?q=*%3A*&wt=json&indent=true'
   * wget 'http://oodt.fmprod.host:8080/fmprod/data?productID=LabcasTestFile.labcas-test-output.txt'
+* In the first Docker window, shut down the LabCAS services and remove the Docker containers (the session in the second Docker terminal will be disconnected as well):
+  * ctrl-C
+  * docker-compose down
