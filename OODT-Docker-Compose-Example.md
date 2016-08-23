@@ -14,7 +14,7 @@ The application consists of the following logical steps:
 * Clone this repository, cd to this example directory:
   * git clone https://github.com/oodt-cloud/docker.git
   * cd docker/examples/example-compose
-* In a first Focker terminal, create a private network that will be used to connect other containers to the containers
+* In a first Docker terminal, create a private network that will be used to connect other containers to the containers
   started up by docker-compose:
   * docker network create mynetwork
 * Still in the first Docker terminal, start all services listed in the docker-compose file:
