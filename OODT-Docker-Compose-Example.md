@@ -14,8 +14,13 @@ The application consists of the following logical steps:
 * Clone this repository, cd to this example directory:
   * git clone https://github.com/oodt-cloud/docker.git
   * cd docker/examples/example-compose
-* In a first Docker terminal, start all services:
-  * docker-compose up
+* In a first Focker terminal, create a private network that will be used to connect other containers to the containers
+  started up by docker-compose:
+  * docker network create mynetwork
+* Still in the first Docker terminal, start all services listed in the docker-compose file:
+  * docker-compose up -d
+  * docker-compose ps
+  * docker-compose logs -f
 * In a second Docker terminal, connect to the workflow manager container and submit a workflow request:
   * docker exec -it oodt_wmgr /bin/bash
   * cd $OODT_HOME/cas-workflow/bin
@@ -25,6 +30,10 @@ The application consists of the following logical steps:
   * http://DOCKER_MACHINE_IP:8983/solr/
 * Download the file by using the following URL exposed by the OODT Product Server:
   * http://DOCKER_MACHINE_IP:8080/fmprod/data?productID=FILE_ID where FILE_ID can be obtained from the previous Solr response
+* In the first docker terminal, increase the number of Workflow Manager containers to 4 (running on the same host):
+  * docker-compose scale oodt_wmgr_app=4
+* Submit the test-workflow again. This time, use a new container that has the workflow manager client, and connect that container to the "mynetwork" network. On this network, all instances of the "oodt_wmgr_app" can be addressed (round-robin) with the alias "oodt.wmgr.host":
+  * docker run --network mynetwork -it --rm oodthub/oodt-wmgr sh -c 'cd $OODT_HOME/cas-workflow/bin; ./wmgr-client --url http://oodt.wmgr.host:9001 --operation --sendEvent --eventName test-workflow --metaData --key Dataset abc --key Project 123'
 * In the first Docker window, shut down the OODT services and remove Docker containers (the session in the second Docker terminal will be disconnected as well):
    * ctrl-C
    * docker-compose down
