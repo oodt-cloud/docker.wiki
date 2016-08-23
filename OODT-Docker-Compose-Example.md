@@ -34,6 +34,7 @@ The application consists of the following logical steps:
   * docker-compose scale oodt_wmgr_app=4
 * Submit the test-workflow again. This time, use a new container that has the workflow manager client, and connect that container to the "mynetwork" network. On this network, all instances of the "oodt_wmgr_app" can be addressed (round-robin) with the alias "oodt.wmgr.host":
   * docker run --network mynetwork -it --rm oodthub/oodt-wmgr sh -c 'cd $OODT_HOME/cas-workflow/bin; ./wmgr-client --url http://oodt.wmgr.host:9001 --operation --sendEvent --eventName test-workflow --metaData --key Dataset abc --key Project 123'
+* Repeat the previous steps several times. You can verify that the workflows are executed on different container by looking at the "ProcessingNode" field in the Solr results.
 * In the first Docker window, shut down the OODT services and remove Docker containers (the session in the second Docker terminal will be disconnected as well):
    * ctrl-C
    * docker-compose down
