@@ -21,10 +21,10 @@ The application consists of the following logical steps:
   * docker-compose up -d
   * docker-compose ps
   * docker-compose logs -f
-* In a second Docker terminal, connect to the workflow manager container and submit a workflow request:
-  * docker exec -it oodt_wmgr /bin/bash
+* In a second Docker terminal, connect to the workflow manager cient container and submit a workflow request:
+  * docker exec -it mywmgr_client /bin/bash
   * cd $OODT_HOME/cas-workflow/bin
-  * ./wmgr-client --url http://localhost:9001 --operation --sendEvent --eventName test-workflow --metaData --key Dataset abc --key Project 123
+  * ./wmgr-client --url http://oodt.wmgr.host:9001 --operation --sendEvent --eventName test-workflow --metaData --key Dataset abc --key Project 123
 * Follow the workflow execution on stdout in the first Docker window
 * Verify that the output file has been published by using a browser to access the Solr URL, select the 'oodt-fm' core, then execute a query (replace DOCKER_MACHINE_IP with the result of running the command `docker-machine ip`:
   * http://DOCKER_MACHINE_IP:8983/solr/
